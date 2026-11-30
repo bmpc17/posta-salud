@@ -13,10 +13,7 @@
         .estado-inactivo { background: #f6e3e3; color: #b3261e; }
         nav form   { margin: 0; }
         nav button { margin: 0; padding: .35rem .9rem; }
-
-
     </style>
-
 </head>
 <body>
     <header class="container">
@@ -27,7 +24,9 @@
             <ul>
                 <li><a href="{{ route('inicio') }}">Inicio</a></li>
                 <li><a href="{{ route('pacientes.index') }}">Pacientes</a></li>
-                <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
+                @if (auth()->user()->tieneRol('administrador'))
+                    <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
+                @endif
                 <li><a href="#">Citas</a></li>
                 <li><a href="#">Atenciones</a></li>
             </ul>
@@ -45,7 +44,6 @@
     </nav>
 </header>
 
- 
     <main class="container">
     @if (session('ok'))
         <article class="aviso-ok">{{ session('ok') }}</article>
@@ -57,7 +55,6 @@
     @yield('contenido')
 </main>
 
- 
     <footer class="container">
         <small>DSI406 · Tecnología Backend · IES Túpac Amaru</small>
     </footer>
