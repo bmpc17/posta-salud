@@ -35,6 +35,8 @@
     <button type="submit" class="secondary">
         {{ $medico->activo ? 'Desactivar' : 'Activar' }}
     </button>
+    <a href="{{ route('agenda', ['medico' => $medico->id]) }}"
+   role="button">Ver agenda</a>
 </form>
 
         <a href="{{ route('personal-medico.index') }}">Volver al listado</a>
